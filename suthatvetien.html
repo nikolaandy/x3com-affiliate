@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sự Thật Về Tiền — The Corn Private Club</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #1C140F;
+    --bg-light: #2A1F17;
+    --bg-card: #251C14;
+    --gold: #D4A537;
+    --gold-dim: #B8912E;
+    --gold-glow: rgba(212,165,55,0.15);
+    --cream: #F5E6C8;
+    --cream-dim: #C4B49A;
+    --red: #E74C3C;
+    --green: #2ECC71;
+    --green-dark: #1A7A42;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dim) var(--bg);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(212,165,55,0.06) 0%, transparent 60%);
+    animation: pulse-bg 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-bg {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .hero-badge {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-club {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-series {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 3.5rem;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212,165,55,0.3);
+  }
+
+  /* ─── NAV DOTS ─── */
+  .nav-dots {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-dim);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .nav-dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(212,165,55,0.4);
+  }
+
+  .nav-dot:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 0.7rem;
+    color: var(--gold);
+    background: var(--bg-card);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid var(--gold-dim);
+  }
+
+  /* ─── CHAPTER SECTIONS ─── */
+  .chapter {
+    min-height: 100vh;
+    padding: 6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chapter-inner {
+    max-width: 720px;
+    width: 100%;
+  }
+
+  .chapter-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .buoi-label {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold-dim);
+    padding: 0.2rem 0.7rem;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .chapter-content {
+    font-size: 0.95rem;
+    color: var(--cream-dim);
+    margin-bottom: 2rem;
+    line-height: 1.9;
+  }
+
+  .chapter-content strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .chapter-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .chapter-content li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+  }
+
+  .chapter-content li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* AHA BOX */
+  .aha-box {
+    background: linear-gradient(135deg, rgba(212,165,55,0.08), rgba(212,165,55,0.03));
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+  }
+
+  .aha-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .aha-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* ─── QUIZ ─── */
+  .quiz-section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(212,165,55,0.15);
+  }
+
+  .quiz-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-q {
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-question {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .quiz-opt {
+    padding: 0.7rem 1.2rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(212,165,55,0.12);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    transition: all 0.25s ease;
+    user-select: none;
+  }
+
+  .quiz-opt:hover:not(.selected) {
+    border-color: var(--gold-dim);
+    background: rgba(212,165,55,0.05);
+  }
+
+  .quiz-opt.correct {
+    border-color: var(--green);
+    background: rgba(46,204,113,0.1);
+    color: var(--green);
+  }
+
+  .quiz-opt.wrong {
+    border-color: var(--red);
+    background: rgba(231,76,60,0.1);
+    color: var(--red);
+  }
+
+  .quiz-opt.selected { pointer-events: none; }
+  .quiz-opt.dimmed { opacity: 0.4; pointer-events: none; }
+
+  .quiz-feedback {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .quiz-feedback.show { opacity: 1; }
+  .quiz-feedback.correct { color: var(--green); }
+  .quiz-feedback.wrong { color: var(--red); }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim));
+    z-index: 200;
+    transition: width 0.15s ease;
+    box-shadow: 0 0 8px rgba(212,165,55,0.4);
+  }
+
+  /* ─── SCORE COUNTER ─── */
+  .score-display {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: rgba(28,20,15,0.9);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(212,165,55,0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .score-display.visible { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(212,165,55,0.1);
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-club {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-dots { right: 0.75rem; gap: 0.7rem; }
+    .nav-dot { width: 8px; height: 8px; }
+    .nav-dot:hover::after { display: none; }
+    .chapter { padding: 4rem 1.25rem; }
+    .hero-stats { gap: 1.5rem; }
+    .aha-box { padding: 1.2rem 1.5rem; }
+    .score-display { top: 1rem; left: 1rem; font-size: 0.6rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-club { letter-spacing: 0.06em; }
+    .hero-stats { gap: 1rem; }
+    .stat-num { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Score -->
+<div class="score-display" id="scoreDisplay">ĐÚNG: <span id="scoreNum">0</span> / <span id="scoreTotal">24</span></div>
+
+<!-- Nav Dots -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-badge">Members Only</div>
+  <div class="hero-club">THE CORN PRIVATE CLUB</div>
+  <div class="hero-subtitle">Beyond Liquidity</div>
+  <div class="hero-line"></div>
+  <h1 class="hero-title">Sự Thật Về Tiền</h1>
+  <div class="hero-series">Education Series — Day 1</div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">Chương</span></div>
+    <div class="stat"><span class="stat-num">50'</span><span class="stat-label">Đọc</span></div>
+    <div class="stat"><span class="stat-num">24</span><span class="stat-label">Câu hỏi</span></div>
+  </div>
+  <button class="hero-btn" onclick="document.getElementById('ch1').scrollIntoView({behavior:'smooth'})">
+    BẮT ĐẦU <span>→</span>
+  </button>
+</section>
+
+<!-- ════════════ CHAPTER 1 ════════════ -->
+<section class="chapter" id="ch1" data-chapter="1">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 1</span>
+    <div class="chapter-num">Chương 01 / 08</div>
+    <h2 class="chapter-title">Tiền Thật vs Tiền Pháp Định</h2>
+    <div class="chapter-content">
+      <p>Tiền thật cần có <strong>7 tính chất</strong> thiết yếu:</p>
+      <ul>
+        <li><strong>Bền vững</strong> — không hư hại theo thời gian</li>
+        <li><strong>Di động</strong> — dễ mang theo, vận chuyển</li>
+        <li><strong>Chia được</strong> — tách thành đơn vị nhỏ hơn</li>
+        <li><strong>Đồng nhất</strong> — mỗi đơn vị giống nhau</li>
+        <li><strong>Khan hiếm</strong> — không thể tạo ra vô hạn</li>
+        <li><strong>Được chấp nhận</strong> — mọi người công nhận giá trị</li>
+        <li><strong>Lưu trữ giá trị</strong> — giữ được sức mua qua thời gian</li>
+      </ul>
+      <p>Tính chất thứ 7 chính là ranh giới quyết định. Tiền pháp định (fiat) đáp ứng 6 tính chất đầu, nhưng <strong>thất bại hoàn toàn</strong> ở tính chất lưu trữ giá trị. Mỗi năm, sức mua bị bào mòn bởi lạm phát mà bạn không hề nhận ra.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"Thứ trong ví tôi KHÔNG PHẢI tiền"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. Tính chất nào tách tiền thật khỏi tiền pháp định?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Di động</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Lưu trữ giá trị</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Chia được</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">2. Tiền thật cần bao nhiêu tính chất thiết yếu?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 5</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 6</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) 7</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. Tiền pháp định thất bại ở tính chất nào?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Lưu trữ giá trị</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Đồng nhất</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Khan hiếm</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 2 ════════════ -->
+<section class="chapter" id="ch2" data-chapter="2">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 1</span>
+    <div class="chapter-num">Chương 02 / 08</div>
+    <h2 class="chapter-title">Bạn THỰC SỰ Giàu Bao Nhiêu?</h2>
+    <div class="chapter-content">
+      <p>Cách đo tài sản chính xác nhất không phải bằng đồng tiền fiat, mà bằng <strong>ounce vàng</strong>. Vàng giữ sức mua ổn định hàng nghìn năm, trong khi mọi đồng fiat đều mất giá.</p>
+      <p>Một người có <strong>$5 triệu</strong> tưởng mình giàu, nhưng thực tế đang <strong>mất khoảng $500/ngày</strong> sức mua do lạm phát ẩn. Mỗi ngày ngủ dậy, tài sản thực của bạn giảm đi mà bạn không hề hay biết.</p>
+      <p>Hãy thử chia tổng tài sản cho giá vàng hiện tại. Con số oz vàng đó mới là tài sản thật của bạn. Và nó có thể ít hơn bạn nghĩ rất nhiều.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"$5M mà mất $500/ngày mà không biết"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. Đơn vị nào đo tài sản chính xác nhất?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) USD</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Ounce vàng</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) VNĐ</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">2. Người có $5M mất bao nhiêu sức mua mỗi ngày?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) $50</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) $100</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) ~$500</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. Tại sao vàng được dùng làm thước đo?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Giữ sức mua ổn định hàng nghìn năm</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Dễ mua bán</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Chính phủ bảo đảm</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 3 ════════════ -->
+<section class="chapter" id="ch3" data-chapter="3">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 2</span>
+    <div class="chapter-num">Chương 03 / 08</div>
+    <h2 class="chapter-title">Fiat — Tỷ Lệ Thất Bại 100%</h2>
+    <div class="chapter-content">
+      <p>Trong lịch sử, hơn <strong>600 loại tiền fiat</strong> đã được tạo ra. Tất cả đều đi đến cùng một kết cục: <strong>mất giá hoàn toàn</strong> hoặc bị thay thế.</p>
+      <p>Năm <strong>1971</strong>, Tổng thống Nixon chấm dứt chế độ bản vị vàng, cắt đứt liên kết cuối cùng giữa USD và vàng. Kể từ đó, tất cả tiền tệ trên thế giới chỉ còn được bảo đảm bằng <strong>niềm tin</strong>, không phải tài sản thực.</p>
+      <p>Không một đồng tiền fiat nào trong lịch sử tồn tại vĩnh viễn. Tỷ lệ thất bại: <strong>100%</strong>. Không ngoại lệ.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"600 lần thất bại, không ngoại lệ"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. Tỷ lệ thất bại của tiền fiat trong lịch sử?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 50%</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 80%</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Gần 100%</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">2. Năm nào Nixon chấm dứt bản vị vàng?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 1945</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 1971</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) 2008</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. Sau 1971, tiền tệ được bảo đảm bằng gì?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Niềm tin</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Vàng</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Dầu mỏ</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 4 ════════════ -->
+<section class="chapter" id="ch4" data-chapter="4">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 2</span>
+    <div class="chapter-num">Chương 04 / 08</div>
+    <h2 class="chapter-title">Cỗ Máy Tạo Tiền</h2>
+    <div class="chapter-content">
+      <p>Ngân hàng trung ương (Fed, NHNN Việt Nam) tạo tiền qua <strong>4 bước</strong>:</p>
+      <ul>
+        <li><strong>Bước 1:</strong> Chính phủ phát hành trái phiếu (tạo nợ)</li>
+        <li><strong>Bước 2:</strong> Ngân hàng TW mua trái phiếu bằng tiền tạo từ hư không</li>
+        <li><strong>Bước 3:</strong> Tiền đổ vào hệ thống ngân hàng thương mại</li>
+        <li><strong>Bước 4:</strong> Ngân hàng TM cho vay gấp nhiều lần (dự trữ 1 phần)</li>
+      </ul>
+      <p>Tại Việt Nam, tỷ lệ dự trữ bắt buộc chỉ khoảng <strong>3%</strong>. Nghĩa là với mỗi 100 đồng gửi vào, ngân hàng cho vay tới 97 đồng. Kết quả: <strong>91% tổng tiền VN chỉ là con số trên máy tính</strong>, không hề tồn tại dưới dạng vật lý.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"91% tiền VN là con số máy tính"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. Bao nhiêu % tiền VN chỉ là con số máy tính?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 50%</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 75%</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) 91%</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">2. Tỷ lệ dự trữ bắt buộc tại VN khoảng bao nhiêu?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 3%</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 10%</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) 20%</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">3. Bước đầu tiên trong quy trình tạo tiền là gì?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) In tiền mặt</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Chính phủ phát hành trái phiếu</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Ngân hàng cho vay</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 5 ════════════ -->
+<section class="chapter" id="ch5" data-chapter="5">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 3</span>
+    <div class="chapter-num">Chương 05 / 08</div>
+    <h2 class="chapter-title">Nghịch Lý Toán Học</h2>
+    <div class="chapter-content">
+      <p>Đây là nghịch lý cốt lõi của hệ thống tiền tệ hiện đại:</p>
+      <p><strong>Mọi đồng tiền đều được tạo ra từ nợ.</strong> Khi tiền được tạo, nợ gốc + lãi suất cũng phát sinh. Nhưng tiền để trả lãi chưa bao giờ được tạo ra. Vì vậy, <strong>tổng nợ trong hệ thống luôn lớn hơn tổng tiền tồn tại.</strong></p>
+      <p>Hệ quả: hệ thống <strong>buộc phải tạo thêm nợ mới</strong> liên tục để trả nợ cũ. Đây không phải lỗi, mà là <strong>tính năng được thiết kế sẵn</strong>. Nếu ngừng tạo nợ, hệ thống sụp đổ.</p>
+      <p>Giống như chiếc xe đạp: ngừng đạp thì ngã.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"Hệ thống ĐƯỢC THIẾT KẾ để nợ tăng mãi"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">1. Tại sao tổng nợ luôn lớn hơn tổng tiền?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Tiền trả lãi chưa bao giờ được tạo ra</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Chính phủ giữ lại một phần</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Người dân tiết kiệm quá nhiều</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">2. Nếu ngừng tạo nợ mới thì điều gì xảy ra?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Kinh tế ổn định</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Lạm phát giảm</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Hệ thống sụp đổ</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">3. Nợ tăng mãi là lỗi hay tính năng của hệ thống?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Lỗi cần sửa</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Tính năng được thiết kế sẵn</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Tai nạn ngẫu nhiên</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 6 ════════════ -->
+<section class="chapter" id="ch6" data-chapter="6">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 3</span>
+    <div class="chapter-num">Chương 06 / 08</div>
+    <h2 class="chapter-title">7 Giai Đoạn Của Đế Chế</h2>
+    <div class="chapter-content">
+      <p>Mọi đế chế trong lịch sử đều đi qua <strong>7 giai đoạn</strong> giống nhau:</p>
+      <ul>
+        <li><strong>GĐ 1:</strong> Tiền tệ vững chắc (bản vị vàng/bạc)</li>
+        <li><strong>GĐ 2:</strong> Phát triển xã hội nhờ tiền mạnh</li>
+        <li><strong>GĐ 3:</strong> Quân sự mở rộng, chi phí tăng</li>
+        <li><strong>GĐ 4:</strong> Bắt đầu "pha loãng" tiền tệ</li>
+        <li><strong>GĐ 5:</strong> Lạm phát tăng, niềm tin giảm</li>
+        <li><strong>GĐ 6:</strong> Mất niềm tin hoàn toàn, chuyển sang tài sản thực</li>
+        <li><strong>GĐ 7:</strong> Sụp đổ tiền tệ, reset hệ thống</li>
+      </ul>
+      <p>Athens, La Mã, Đế quốc Anh, và bây giờ là Mỹ, đều theo cùng kịch bản. Mỹ hiện đang ở <strong>giai đoạn 6-7</strong>. Việt Nam cũng chịu ảnh hưởng trực tiếp.</p>
+      <p>Bài học Weimar (Đức 1920s): khi velocity of money (tốc độ lưu thông) tăng đột biến, siêu lạm phát xảy ra trong vài tháng.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"Đã xảy ra hàng trăm lần, luôn kết thúc giống nhau"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. Mỹ hiện đang ở giai đoạn nào của chu kỳ đế chế?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 3-4</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 4-5</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) 6-7</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">2. Velocity of money tăng đột biến dẫn đến gì?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Giảm phát</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Siêu lạm phát</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Ổn định kinh tế</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. Giai đoạn 1 của đế chế có đặc điểm gì?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Tiền tệ vững chắc (bản vị vàng)</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Mở rộng quân sự</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) In tiền vô tội vạ</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 7 ════════════ -->
+<section class="chapter" id="ch7" data-chapter="7">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 4</span>
+    <div class="chapter-num">Chương 07 / 08</div>
+    <h2 class="chapter-title">Chuyển Giao Tài Sản</h2>
+    <div class="chapter-content">
+      <p>Trong mỗi cuộc khủng hoảng tiền tệ, tài sản không bị phá hủy. Nó <strong>chuyển giao</strong> từ phía thua sang phía thắng.</p>
+      <p><strong>Phía thua:</strong> giữ tiền mặt, tiết kiệm ngân hàng, trái phiếu chính phủ, tài sản định giá bằng fiat.</p>
+      <p><strong>Phía thắng:</strong> giữ tài sản thực có giá trị nội tại, không phụ thuộc vào niềm tin fiat.</p>
+      <p><strong>Kim tự tháp phân bổ tài sản tối ưu:</strong></p>
+      <ul>
+        <li><strong>Nền tảng (40-60%):</strong> Tài sản thực (BĐS, đất, kinh doanh)</li>
+        <li><strong>Tầng giữa (15-30%):</strong> Vàng vật lý, kim loại quý</li>
+        <li><strong>Đỉnh (5-10%):</strong> Crypto (Bitcoin, ETH)</li>
+      </ul>
+      <p>Tài sản thực ở nền tảng vì ổn định nhất. Crypto ở đỉnh vì tiềm năng cao nhưng rủi ro lớn.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"Tài sản không bị phá hủy, chỉ CHUYỂN GIAO"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">1. Crypto nên chiếm bao nhiêu % trong kim tự tháp?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) 30-50%</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) 15-30%</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) 5-10%</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">2. Trong khủng hoảng, tài sản bị phá hủy hay chuyển giao?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Chuyển giao</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Bị phá hủy</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Biến mất</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">3. Phía thua thường giữ loại tài sản nào?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Vàng vật lý</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Tiền mặt và tiết kiệm ngân hàng</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Bất động sản</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CHAPTER 8 ════════════ -->
+<section class="chapter" id="ch8" data-chapter="8">
+  <div class="chapter-inner">
+    <span class="buoi-label">Buổi 4</span>
+    <div class="chapter-num">Chương 08 / 08</div>
+    <h2 class="chapter-title">4 Mùa Vĩ Mô</h2>
+    <div class="chapter-content">
+      <p>Kinh tế vĩ mô vận hành theo <strong>4 mùa</strong>, và mỗi mùa đòi hỏi chiến lược khác nhau:</p>
+      <ul>
+        <li><strong>🌱 Xuân (Accumulation):</strong> Mua sớm, tích lũy khi thị trường còn rẻ. Đám đông chưa quan tâm.</li>
+        <li><strong>☀️ Hạ (Markup):</strong> Giữ vị thế, để lợi nhuận chạy. Xu hướng tăng rõ ràng.</li>
+        <li><strong>🍂 Thu (Distribution):</strong> Giảm dần vị thế, chốt lời. Smart money bắt đầu rút.</li>
+        <li><strong>❄️ Đông (Markdown):</strong> Đứng ngoài, bảo toàn vốn. Thị trường sụt giảm mạnh.</li>
+      </ul>
+      <p><strong>3 Level dòng tiền:</strong></p>
+      <ul>
+        <li><strong>Safe:</strong> Vàng, trái phiếu chất lượng, tiền mặt (khi risk-off)</li>
+        <li><strong>Equity:</strong> Cổ phiếu, BĐS, kinh doanh</li>
+        <li><strong>Risk:</strong> Crypto, đòn bẩy, startup</li>
+      </ul>
+      <p>Khi risk-off: tiền chảy từ <strong>Risk → Safe</strong>. Khi risk-on: tiền chảy ngược lại <strong>Safe → Risk</strong>.</p>
+    </div>
+    <div class="aha-box">
+      <div class="aha-label">💡 Aha Moment</div>
+      <div class="aha-text">"Biết mùa nào → biết làm gì"</div>
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-header">📝 Kiểm Tra Kiến Thức</div>
+      <div class="quiz-q" data-correct="1">
+        <div class="quiz-question">1. Khi risk-off, tiền chảy theo hướng nào?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Safe → Risk</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Risk → Safe</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Ngẫu nhiên</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="2">
+        <div class="quiz-question">2. Mùa Đông nên làm gì?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Mua thêm</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Dùng đòn bẩy tối đa</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Đứng ngoài, bảo toàn vốn</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <div class="quiz-q" data-correct="0">
+        <div class="quiz-question">3. Mùa Xuân nên làm gì?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" data-idx="0" onclick="answer(this)">A) Mua sớm, tích lũy</div>
+          <div class="quiz-opt" data-idx="1" onclick="answer(this)">B) Chốt lời, rút vốn</div>
+          <div class="quiz-opt" data-idx="2" onclick="answer(this)">C) Đứng ngoài</div>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="footer" id="footer">
+  <div class="footer-club">THE CORN PRIVATE CLUB</div>
+  <div class="footer-text">BEYOND LIQUIDITY — Education Series Day 1</div>
+  <div class="footer-text" style="margin-top:1rem;opacity:0.5">© 2026 The Corn Private Club. All rights reserved.</div>
+</footer>
+
+<script>
+(function() {
+  // ─── SCORE TRACKING ───
+  let score = 0;
+  const scoreNum = document.getElementById('scoreNum');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+
+  // ─── QUIZ LOGIC ───
+  window.answer = function(el) {
+    const q = el.closest('.quiz-q');
+    if (q.classList.contains('answered')) return;
+    q.classList.add('answered');
+
+    const correct = parseInt(q.dataset.correct);
+    const chosen = parseInt(el.dataset.idx);
+    const opts = q.querySelectorAll('.quiz-opt');
+    const feedback = q.querySelector('.quiz-feedback');
+
+    if (chosen === correct) {
+      el.classList.add('correct', 'selected');
+      feedback.textContent = '✓ Chính xác!';
+      feedback.className = 'quiz-feedback show correct';
+      score++;
+      scoreNum.textContent = score;
+    } else {
+      el.classList.add('wrong', 'selected');
+      opts[correct].classList.add('correct');
+      feedback.textContent = '✗ Chưa đúng. Xem đáp án đúng bên trên.';
+      feedback.className = 'quiz-feedback show wrong';
+    }
+
+    opts.forEach((o, i) => {
+      if (i !== chosen && i !== correct) o.classList.add('dimmed');
+    });
+  };
+
+  // ─── NAV DOTS ───
+  const chapters = document.querySelectorAll('.chapter');
+  const navDots = document.getElementById('navDots');
+  const labels = [
+    'Tiền Thật vs Pháp Định',
+    'Bạn Giàu Bao Nhiêu?',
+    'Fiat Thất Bại 100%',
+    'Cỗ Máy Tạo Tiền',
+    'Nghịch Lý Toán Học',
+    '7 Giai Đoạn Đế Chế',
+    'Chuyển Giao Tài Sản',
+    '4 Mùa Vĩ Mô'
+  ];
+
+  chapters.forEach((ch, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.dataset.label = labels[i];
+    dot.addEventListener('click', () => {
+      ch.scrollIntoView({ behavior: 'smooth' });
+    });
+    navDots.appendChild(dot);
+  });
+
+  const dots = navDots.querySelectorAll('.nav-dot');
+
+  // ─── SCROLL OBSERVER ───
+  const observerOptions = { threshold: 0.3 };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = Array.from(chapters).indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, observerOptions);
+
+  chapters.forEach(ch => observer.observe(ch));
+
+  // ─── PROGRESS BAR ───
+  const progressBar = document.getElementById('progressBar');
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+
+    // Show score after scrolling past hero
+    if (scrollTop > window.innerHeight * 0.5) {
+      scoreDisplay.classList.add('visible');
+    } else {
+      scoreDisplay.classList.remove('visible');
+    }
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // ─── INITIAL VISIBILITY CHECK ───
+  setTimeout(() => {
+    chapters.forEach(ch => {
+      const rect = ch.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        ch.classList.add('visible');
+      }
+    });
+  }, 100);
+})();
+</script>
+</body>
+</html>
